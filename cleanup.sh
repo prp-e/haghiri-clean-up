@@ -18,3 +18,4 @@ roots = (
     home / "Library/Caches/Homebrew/downloads",
     home / "Library/Caches/pip",
     home / ".npm/_cacache",
+)

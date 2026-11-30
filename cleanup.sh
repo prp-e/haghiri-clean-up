@@ -29,6 +29,11 @@ roots.extend(sorted((caches / "Firefox/Profiles").glob("*/cache2")))
 for safari_cache in (caches, home / "Library/Containers/com.apple.Safari/Data/Library/Caches"):
     roots.append(safari_cache / "com.apple.Safari/fsCachedData")
     roots.append(safari_cache / "com.apple.Safari/WebKit/NetworkCache")
+for edition, bundle in (("Code", "com.microsoft.VSCode"),
+                        ("Code - Insiders", "com.microsoft.VSCodeInsiders")):
+    code_data = home / "Library/Application Support" / edition
+    roots.extend(code_data / name for name in ("Cache", "Code Cache", "GPUCache", "CachedData"))
+    roots.append(caches / bundle / "fsCachedData")
 def warn(error):
     global failures
     failures += 1

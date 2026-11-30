@@ -1,6 +1,6 @@
 # Haghiri Clean Up
 
-Preview and remove old package-manager and browser cache files on macOS. The script requires Python 3 on your PATH. Run it as your regular user from the repository directory.
+Preview and remove old package-manager, browser, and VS Code cache files on macOS. The script requires Python 3 on your PATH. Run it as your regular user from the repository directory.
 
 ## Preview
 
@@ -27,7 +27,10 @@ The script scans these directories under your home directory.
 - `~/.npm/_cacache`
 - HTTP, code, and GPU caches in standard macOS cache locations for Chrome, Edge, Brave, Chromium, Vivaldi, and Opera
 - Firefox profile disk caches (`cache2`) and Safari file-backed and WebKit network cache directories
+- VS Code and VS Code Insiders file-backed, HTTP, code, GPU, and compiled-data caches
 
 Browser cleanup uses file modification time as its age signal. It preserves browser history, cookies, saved passwords, and site storage. Close the affected browsers before applying cleanup so they can finish using their cache files.
+
+VS Code cleanup preserves settings, installed extensions, and workspace and extension storage. Close VS Code before applying cleanup.
 
 It selects regular files last modified more than 30 days ago with a single hard link. It leaves directories and symlinks in place and stays on the home volume. Downloads, Documents, `~/w`, and `~/playground` are outside the cleanup scope.

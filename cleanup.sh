@@ -32,3 +32,4 @@ for root in roots:
     count = blocks = 0
     if root.is_dir() and root.resolve() == root and root.stat().st_dev == home_device:
         for _, dirs, files, fd in os.fwalk(root, onerror=warn, follow_symlinks=False):
+            for name in dirs[:]:

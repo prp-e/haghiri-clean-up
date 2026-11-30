@@ -6,3 +6,4 @@ case "${1:---dry-run}:$#" in
     *) printf 'Usage: %s [--dry-run | --apply]\n' "$0" >&2; exit 2 ;;
 esac
 exec python3 - "${1:---dry-run}" <<'PY'
+import os

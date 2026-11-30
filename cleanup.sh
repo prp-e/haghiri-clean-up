@@ -34,6 +34,9 @@ for edition, bundle in (("Code", "com.microsoft.VSCode"),
     code_data = home / "Library/Application Support" / edition
     roots.extend(code_data / name for name in ("Cache", "Code Cache", "GPUCache", "CachedData"))
     roots.append(caches / bundle / "fsCachedData")
+diagnostics = home / "Library/Logs/DiagnosticReports"
+diagnostic_suffixes = (".ips", ".crash", ".hang", ".spin", ".diag", ".panic")
+roots.append(diagnostics)
 def warn(error):
     global failures
     failures += 1
@@ -56,6 +59,8 @@ for root in roots:
                     dirs.remove(name)
                     warn(error)
             for name in files:
+                if root == diagnostics and not name.lower().endswith(diagnostic_suffixes):
+                    continue
                 try:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
                     if (not stat.S_ISREG(info.st_mode) or info.st_dev != home_device

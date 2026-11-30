@@ -51,3 +51,4 @@ for root in roots:
                     if apply:
                         current = os.stat(name, dir_fd=fd, follow_symlinks=False)
                         if signature(current) != signature(info):
+                            raise RuntimeError(f"File changed during scan: {name!r}")

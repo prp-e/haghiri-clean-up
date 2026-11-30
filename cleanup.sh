@@ -22,3 +22,4 @@ roots = (
 def warn(error):
     global failures
     failures += 1
+    print(f"Skipped {error!r}", file=sys.stderr)

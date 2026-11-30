@@ -21,3 +21,4 @@ roots = (
 )
 def warn(error):
     global failures
+    failures += 1

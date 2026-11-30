@@ -67,3 +67,4 @@ if apply:
     print(f"Removed {removed} files, {removed_blocks * 512} allocated bytes")
     print(f"Volume available-space change: {delta} bytes")
 sys.exit(bool(failures))
+PY

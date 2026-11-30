@@ -38,3 +38,4 @@ for root in roots:
                     if not stat.S_ISDIR(info.st_mode) or info.st_dev != home_device:
                         dirs.remove(name)
                 except OSError as error:
+                    dirs.remove(name)

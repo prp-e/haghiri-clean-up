@@ -20,3 +20,4 @@ roots = (
     home / ".npm/_cacache",
 )
 def warn(error):
+    global failures

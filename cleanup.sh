@@ -30,3 +30,4 @@ home_device = home.stat().st_dev
 removed = removed_blocks = failures = total_count = total_blocks = 0
 for root in roots:
     count = blocks = 0
+    if root.is_dir() and root.resolve() == root and root.stat().st_dev == home_device:

@@ -53,3 +53,4 @@ for root in roots:
                         if signature(current) != signature(info):
                             raise RuntimeError(f"File changed during scan: {name!r}")
                         os.unlink(name, dir_fd=fd)
+                        removed += 1

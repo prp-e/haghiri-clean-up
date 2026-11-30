@@ -42,3 +42,4 @@ for root in roots:
                     warn(error)
             for name in files:
                 try:
+                    info = os.stat(name, dir_fd=fd, follow_symlinks=False)

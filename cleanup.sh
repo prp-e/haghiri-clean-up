@@ -7,3 +7,4 @@ case "${1:---dry-run}:$#" in
 esac
 exec python3 - "${1:---dry-run}" <<'PY'
 import os
+import stat

@@ -26,3 +26,4 @@ def warn(error):
 def signature(info):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 before = os.statvfs(home)
+home_device = home.stat().st_dev

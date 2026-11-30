@@ -57,3 +57,4 @@ for root in roots:
                         removed_blocks += info.st_blocks
                 except (OSError, RuntimeError) as error:
                     warn(error)
+    total_count += count

@@ -5,3 +5,4 @@ case "${1:---dry-run}:$#" in
     --dry-run:0|--dry-run:1|--apply:1) ;;
     *) printf 'Usage: %s [--dry-run | --apply]\n' "$0" >&2; exit 2 ;;
 esac
+exec python3 - "${1:---dry-run}" <<'PY'

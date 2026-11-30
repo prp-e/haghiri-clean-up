@@ -55,3 +55,4 @@ for root in roots:
                         os.unlink(name, dir_fd=fd)
                         removed += 1
                         removed_blocks += info.st_blocks
+                except (OSError, RuntimeError) as error:

@@ -56,3 +56,4 @@ for root in roots:
                         removed += 1
                         removed_blocks += info.st_blocks
                 except (OSError, RuntimeError) as error:
+                    warn(error)

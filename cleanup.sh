@@ -64,3 +64,4 @@ print(f"Total: {total_count} candidates, {total_blocks * 512} allocated bytes")
 if apply:
     after = os.statvfs(home)
     delta = after.f_bavail * after.f_frsize - before.f_bavail * before.f_frsize
+    print(f"Removed {removed} files, {removed_blocks * 512} allocated bytes")

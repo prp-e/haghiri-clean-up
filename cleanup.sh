@@ -65,3 +65,4 @@ if apply:
     after = os.statvfs(home)
     delta = after.f_bavail * after.f_frsize - before.f_bavail * before.f_frsize
     print(f"Removed {removed} files, {removed_blocks * 512} allocated bytes")
+    print(f"Volume available-space change: {delta} bytes")

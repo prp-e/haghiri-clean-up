@@ -47,3 +47,4 @@ for root in roots:
                             or info.st_nlink != 1 or info.st_mtime >= cutoff):
                         continue
                     count += 1
+                    blocks += info.st_blocks

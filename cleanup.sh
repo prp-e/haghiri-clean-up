@@ -50,3 +50,4 @@ for root in roots:
                     blocks += info.st_blocks
                     if apply:
                         current = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                        if signature(current) != signature(info):

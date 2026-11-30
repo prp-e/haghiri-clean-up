@@ -2,3 +2,4 @@
 # Preview by default. Pass --apply to remove the files counted in that run.
 set -eu
 case "${1:---dry-run}:$#" in
+    --dry-run:0|--dry-run:1|--apply:1) ;;

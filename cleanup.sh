@@ -35,3 +35,4 @@ for root in roots:
             for name in dirs[:]:
                 try:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    if not stat.S_ISDIR(info.st_mode) or info.st_dev != home_device:

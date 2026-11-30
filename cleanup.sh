@@ -40,3 +40,4 @@ for root in roots:
                 except OSError as error:
                     dirs.remove(name)
                     warn(error)
+            for name in files:

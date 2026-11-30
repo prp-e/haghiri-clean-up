@@ -1,0 +1,29 @@
+# Haghiri Clean Up
+
+Preview and remove old package-manager cache files on macOS. The script requires Python 3 on your PATH. Run it as your regular user from the repository directory.
+
+## Preview
+
+```sh
+./cleanup.sh --dry-run
+```
+
+Running `./cleanup.sh` also previews the cleanup. The preview reports the number of candidates and their allocated bytes for each cache, plus a combined total.
+
+## Apply
+
+```sh
+./cleanup.sh --apply
+```
+
+Apply mode scans the caches again and permanently deletes the files that match at run time. It reports the number of files removed, their allocated bytes, and the observed change in available space on your home volume. Other disk activity can affect the available-space measurement.
+
+## Scope
+
+The script scans these three cache directories under your home directory.
+
+- `~/Library/Caches/Homebrew/downloads`
+- `~/Library/Caches/pip`
+- `~/.npm/_cacache`
+
+It selects regular files last modified more than 30 days ago with a single hard link. It leaves directories and symlinks in place and stays on the home volume. Downloads, Documents, `~/w`, and `~/playground` are outside the cleanup scope.

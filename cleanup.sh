@@ -49,3 +49,4 @@ for root in roots:
                     count += 1
                     blocks += info.st_blocks
                     if apply:
+                        current = os.stat(name, dir_fd=fd, follow_symlinks=False)

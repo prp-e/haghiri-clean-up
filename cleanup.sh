@@ -34,3 +34,4 @@ for root in roots:
         for _, dirs, files, fd in os.fwalk(root, onerror=warn, follow_symlinks=False):
             for name in dirs[:]:
                 try:
+                    info = os.stat(name, dir_fd=fd, follow_symlinks=False)

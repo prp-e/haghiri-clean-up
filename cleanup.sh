@@ -43,3 +43,4 @@ for root in roots:
             for name in files:
                 try:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    if (not stat.S_ISREG(info.st_mode) or info.st_dev != home_device

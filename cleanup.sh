@@ -44,3 +44,4 @@ for root in roots:
                 try:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
                     if (not stat.S_ISREG(info.st_mode) or info.st_dev != home_device
+                            or info.st_nlink != 1 or info.st_mtime >= cutoff):

@@ -62,3 +62,4 @@ for root in roots:
     print(f"{root.relative_to(home)}: {count} candidates, {blocks * 512} allocated bytes")
 print(f"Total: {total_count} candidates, {total_blocks * 512} allocated bytes")
 if apply:
+    after = os.statvfs(home)

@@ -19,3 +19,4 @@ roots = (
     home / "Library/Caches/pip",
     home / ".npm/_cacache",
 )
+def warn(error):

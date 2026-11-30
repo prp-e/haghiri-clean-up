@@ -61,3 +61,4 @@ for root in roots:
     total_blocks += blocks
     print(f"{root.relative_to(home)}: {count} candidates, {blocks * 512} allocated bytes")
 print(f"Total: {total_count} candidates, {total_blocks * 512} allocated bytes")
+if apply:

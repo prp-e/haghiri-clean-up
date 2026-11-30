@@ -16,3 +16,4 @@ cutoff = time.time() - 30 * 24 * 60 * 60
 apply = sys.argv[1] == "--apply"
 roots = (
     home / "Library/Caches/Homebrew/downloads",
+    home / "Library/Caches/pip",

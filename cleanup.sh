@@ -14,11 +14,21 @@ from pathlib import Path
 home = Path.home().resolve()
 cutoff = time.time() - 30 * 24 * 60 * 60
 apply = sys.argv[1] == "--apply"
-roots = (
+roots = [
     home / "Library/Caches/Homebrew/downloads",
     home / "Library/Caches/pip",
     home / ".npm/_cacache",
-)
+]
+caches = home / "Library/Caches"
+for browser in ("Google/Chrome", "Microsoft Edge", "BraveSoftware/Brave-Browser",
+                "Chromium", "Vivaldi", "com.operasoftware.Opera"):
+    for cache_name in ("Cache", "Code Cache", "GPUCache"):
+        roots.append(caches / browser / cache_name)
+        roots.extend(sorted((caches / browser).glob(f"*/{cache_name}")))
+roots.extend(sorted((caches / "Firefox/Profiles").glob("*/cache2")))
+for safari_cache in (caches, home / "Library/Containers/com.apple.Safari/Data/Library/Caches"):
+    roots.append(safari_cache / "com.apple.Safari/fsCachedData")
+    roots.append(safari_cache / "com.apple.Safari/WebKit/NetworkCache")
 def warn(error):
     global failures
     failures += 1

@@ -1,6 +1,6 @@
 # Haghiri Clean Up
 
-Preview and remove old package-manager cache files on macOS. The script requires Python 3 on your PATH. Run it as your regular user from the repository directory.
+Preview and remove old package-manager and browser cache files on macOS. The script requires Python 3 on your PATH. Run it as your regular user from the repository directory.
 
 ## Preview
 
@@ -20,10 +20,14 @@ Apply mode scans the caches again and permanently deletes the files that match a
 
 ## Scope
 
-The script scans these three cache directories under your home directory.
+The script scans these directories under your home directory.
 
 - `~/Library/Caches/Homebrew/downloads`
 - `~/Library/Caches/pip`
 - `~/.npm/_cacache`
+- HTTP, code, and GPU caches in standard macOS cache locations for Chrome, Edge, Brave, Chromium, Vivaldi, and Opera
+- Firefox profile disk caches (`cache2`) and Safari file-backed and WebKit network cache directories
+
+Browser cleanup uses file modification time as its age signal. It preserves browser history, cookies, saved passwords, and site storage. Close the affected browsers before applying cleanup so they can finish using their cache files.
 
 It selects regular files last modified more than 30 days ago with a single hard link. It leaves directories and symlinks in place and stays on the home volume. Downloads, Documents, `~/w`, and `~/playground` are outside the cleanup scope.

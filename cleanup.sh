@@ -37,3 +37,4 @@ for root in roots:
                     info = os.stat(name, dir_fd=fd, follow_symlinks=False)
                     if not stat.S_ISDIR(info.st_mode) or info.st_dev != home_device:
                         dirs.remove(name)
+                except OSError as error:

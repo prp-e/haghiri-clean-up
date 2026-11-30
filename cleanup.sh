@@ -17,3 +17,4 @@ apply = sys.argv[1] == "--apply"
 roots = (
     home / "Library/Caches/Homebrew/downloads",
     home / "Library/Caches/pip",
+    home / ".npm/_cacache",

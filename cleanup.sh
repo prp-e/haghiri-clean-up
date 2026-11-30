@@ -59,3 +59,4 @@ for root in roots:
                     warn(error)
     total_count += count
     total_blocks += blocks
+    print(f"{root.relative_to(home)}: {count} candidates, {blocks * 512} allocated bytes")

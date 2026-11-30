@@ -54,3 +54,4 @@ for root in roots:
                             raise RuntimeError(f"File changed during scan: {name!r}")
                         os.unlink(name, dir_fd=fd)
                         removed += 1
+                        removed_blocks += info.st_blocks

@@ -41,3 +41,4 @@ for root in roots:
                     dirs.remove(name)
                     warn(error)
             for name in files:
+                try:

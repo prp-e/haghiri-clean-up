@@ -39,3 +39,4 @@ for root in roots:
                         dirs.remove(name)
                 except OSError as error:
                     dirs.remove(name)
+                    warn(error)

@@ -58,3 +58,4 @@ for root in roots:
                 except (OSError, RuntimeError) as error:
                     warn(error)
     total_count += count
+    total_blocks += blocks

@@ -48,3 +48,4 @@ for root in roots:
                         continue
                     count += 1
                     blocks += info.st_blocks
+                    if apply:
